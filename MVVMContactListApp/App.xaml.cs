@@ -1,15 +1,12 @@
-﻿namespace MVVMContactListApp
-{
-    public partial class App : Application
-    {
-        public App()
-        {
-            InitializeComponent();
-        }
+﻿using MVVMContactListApp.Views;
 
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            return new Window(new AppShell());
-        }
+namespace MVVMContactListApp;
+
+public partial class App : Application
+{
+    public App(AddContactPage addContactPage)
+    {
+        InitializeComponent();
+        MainPage = new NavigationPage(addContactPage);
     }
 }

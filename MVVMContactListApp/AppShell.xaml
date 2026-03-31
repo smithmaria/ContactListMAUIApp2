@@ -3,12 +3,29 @@
     x:Class="MVVMContactListApp.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:MVVMContactListApp"
-    Title="MVVMContactListApp">
+    xmlns:views="clr-namespace:MVVMContactListApp.Views">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <Shell.Resources>
+        <ResourceDictionary>
+            <Style TargetType="Shell" ApplyToDerivedTypes="True">
+                <Setter Property="Shell.NavBarIsVisible" Value="False"/>
+            </Style>
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <TabBar>
+        <ShellContent
+            Title="Add Contact"
+            ContentTemplate="{DataTemplate views:AddContactPage}"
+            Route="AddContactPage" />
+        <ShellContent
+            Title="Contacts"
+            ContentTemplate="{DataTemplate views:ContactsPage}"
+            Route="ContactsPage" />
+        <ShellContent
+            Title="Contact Detail"
+            ContentTemplate="{DataTemplate views:ContactDetailPage}"
+            Route="ContactDetailPage" />
+    </TabBar>
 
 </Shell>
